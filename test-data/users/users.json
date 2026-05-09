@@ -1,0 +1,17 @@
+{
+  "standard": {
+    "email": "test.user@example.com",
+    "password": "ChangeMe123!",
+    "role": "user"
+  },
+  "admin": {
+    "email": "admin.user@example.com",
+    "password": "ChangeMe123!",
+    "role": "admin"
+  },
+  "readonly": {
+    "email": "readonly.user@example.com",
+    "password": "ChangeMe123!",
+    "role": "viewer"
+  }
+}

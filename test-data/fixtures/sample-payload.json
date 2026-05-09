@@ -1,0 +1,12 @@
+{
+  "createOrder": {
+    "items": [
+      { "sku": "ABC-001", "qty": 1, "price": 49.99 },
+      { "sku": "XYZ-099", "qty": 2, "price": 19.95 }
+    ],
+    "currency": "USD",
+    "customer": {
+      "email": "test.user@example.com"
+    }
+  }
+}

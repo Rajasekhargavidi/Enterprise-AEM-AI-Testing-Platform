@@ -1,0 +1,128 @@
+# AI Generated Code by Deloitte + Cursor (BEGIN)
+name: Playwright Tests
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: 'Target environment'
+        required: true
+        default: 'qa'
+        type: choice
+        options: [dev, qa, staging, prod]
+      shard_total:
+        description: 'Total shards'
+        required: false
+        default: '4'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: Lint & Typecheck
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm run typecheck
+
+  test:
+    name: Tests (shard ${{ matrix.shard }}/${{ matrix.total }})
+    needs: lint
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+        total: [4]
+    env:
+      NODE_ENV: ${{ github.event.inputs.environment || 'qa' }}
+      CI: 'true'
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps
+
+      - name: Run Playwright tests
+        run: npx playwright test --shard=${{ matrix.shard }}/${{ matrix.total }}
+
+      - name: Upload Playwright HTML report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: html-report-shard-${{ matrix.shard }}
+          path: reports/html-report
+          retention-days: 14
+
+      - name: Upload Allure results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure-results-shard-${{ matrix.shard }}
+          path: reports/allure-results
+          retention-days: 14
+
+      - name: Upload traces / videos / screenshots
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: failure-artifacts-shard-${{ matrix.shard }}
+          path: |
+            reports/test-results
+            reports/screenshots
+            reports/videos
+            reports/traces
+            reports/logs
+          retention-days: 14
+
+  allure-report:
+    name: Publish Allure report
+    needs: test
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download all allure-results
+        uses: actions/download-artifact@v4
+        with:
+          pattern: allure-results-shard-*
+          path: reports/allure-results-merged
+          merge-multiple: true
+
+      - name: Setup Allure CLI
+        uses: simple-elf/allure-report-action@v1.7
+        with:
+          allure_results: reports/allure-results-merged
+          allure_report: reports/allure-report
+          allure_history: reports/allure-history
+          keep_reports: 20
+
+      - name: Upload merged Allure report
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure-report
+          path: reports/allure-report
+          retention-days: 30
+# AI Generated Code by Deloitte + Cursor (END)

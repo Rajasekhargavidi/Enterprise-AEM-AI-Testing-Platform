@@ -1,0 +1,6 @@
+#!/usr/bin/env sh
+# AI Generated Code by Deloitte + Cursor (BEGIN)
+. "$(dirname -- "$0")/_/husky.sh"
+
+npx lint-staged
+# AI Generated Code by Deloitte + Cursor (END)

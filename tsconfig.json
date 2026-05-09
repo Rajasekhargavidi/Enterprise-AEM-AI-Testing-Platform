@@ -1,0 +1,61 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "commonjs",
+    "lib": ["ES2022", "DOM"],
+    "moduleResolution": "node",
+    "strict": true,
+    "noImplicitAny": true,
+    "strictNullChecks": true,
+    "strictFunctionTypes": true,
+    "noImplicitReturns": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "forceConsistentCasingInFileNames": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "declaration": false,
+    "sourceMap": true,
+    "outDir": "./dist",
+    "rootDir": "./",
+    "jsx": "react-jsx",
+    "baseUrl": ".",
+    "paths": {
+      "@pages/*": ["src/pages/*"],
+      "@tests/*": ["src/tests/*"],
+      "@utils/*": ["src/utils/*"],
+      "@fixtures/*": ["src/fixtures/*"],
+      "@ai/*": ["src/ai/*"],
+      "@analytics/*": ["src/analytics/*"],
+      "@accessibility/*": ["src/accessibility/*"],
+      "@visual/*": ["src/visual/*"],
+      "@prompts/*": ["src/prompts/*"],
+      "@config/*": ["src/config/*"],
+      "@setup/*": ["src/setup/*"],
+      "@types/*": ["src/types/*"],
+      "@publish/*": ["src/publish/*"],
+      "@seo/*": ["src/seo/*"],
+      "@mobile/*": ["src/mobile/*"],
+      "@notifications/email": ["src/notifications/email/index.ts"],
+      "@orchestration/*": ["src/orchestration/*"]
+    },
+    "types": ["node", "@playwright/test"]
+  },
+  "include": [
+    "src/**/*.ts",
+    "src/**/*.tsx",
+    "playwright.config.ts",
+    "**/*.d.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "reports",
+    "test-results",
+    "playwright-report",
+    "allure-results",
+    "allure-report"
+  ]
+}

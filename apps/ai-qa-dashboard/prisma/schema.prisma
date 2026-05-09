@@ -1,0 +1,57 @@
+// AI Generated Code by Deloitte + Cursor (BEGIN)
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model TestExecution {
+  id             String             @id @default(cuid())
+  runId          String             @unique @map("run_id")
+  environment    String
+  status         String
+  orchestratorId String?            @map("orchestrator_id")
+  startedAt      DateTime           @default(now()) @map("started_at")
+  finishedAt     DateTime?          @map("finished_at")
+  summaryJson    Json?              @map("summary_json")
+  createdAt      DateTime           @default(now()) @map("created_at")
+  artifacts      ArtifactMetadata[]
+
+  @@index([environment, startedAt])
+  @@map("test_execution")
+}
+
+model ArtifactMetadata {
+  id            String          @id @default(cuid())
+  executionId   String          @map("execution_id")
+  execution     TestExecution   @relation(fields: [executionId], references: [id], onDelete: Cascade)
+  kind          String
+  storageUrl    String?         @map("storage_url")
+  relativePath  String?         @map("relative_path")
+  mimeType      String?         @map("mime_type")
+  createdAt     DateTime        @default(now()) @map("created_at")
+
+  @@index([executionId, kind])
+  @@map("artifact_metadata")
+}
+
+model ReportAggregation {
+  id             String    @id @default(cuid())
+  domain         String
+  capturedAt     DateTime  @default(now()) @map("captured_at")
+  seoScore       Float?    @map("seo_score")
+  a11yIssues     Int?      @map("a11y_issues")
+  analyticsMatch Float?    @map("analytics_match")
+  visualDelta    Float?    @map("visual_delta")
+  coveragePct    Float?    @map("coverage_pct")
+  rawPayload     Json?     @map("raw_payload")
+
+  @@unique([domain, capturedAt])
+  @@map("report_aggregation")
+}
+
+// AI Generated Code by Deloitte + Cursor (END)
